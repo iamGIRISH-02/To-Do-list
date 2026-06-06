@@ -1,8 +1,8 @@
 // DOM selection
-const addBtn    = document.getElementById('addBtn');
+const addButton    = document.getElementById('addBtn');
 const taskInput = document.getElementById('taskInput');
 const taskList  = document.getElementById('taskList');
-const countMsg  = document.getElementById('countMsg');
+const countMessage  = document.getElementById('countMsg');
 
 // --- update count ---
 updateCount = () => {
@@ -26,18 +26,18 @@ addTask = () => {
   });
 
   // delete button
-  const delBtn = document.createElement('button');
-  delBtn.textContent = 'Delete';
-  delBtn.className = 'del-btn';
+  const delButton = document.createElement('button');
+  delButton.textContent = 'Delete';
+  delButton.className = 'del-btn';
 
   // click on delete = remove element (removeChild)
-  delBtn.addEventListener('click', function () {
+  delButton.addEventListener('click', function () {
     taskList.removeChild(li);
     updateCount();
   });
 
   li.appendChild(span);
-  li.appendChild(delBtn);
+  li.appendChild(delButton);
   taskList.appendChild(li);
 
   taskInput.value = ''; // clear input
@@ -45,9 +45,13 @@ addTask = () => {
 }
 
 // click event on button
-addBtn.addEventListener('click', addTask);
+addButton.addEventListener('click', addTask);
 
 // keydown event — press Enter to add
-taskInput.addEventListener('keydown',  (e) => {
-  if (e.key === 'Enter') addTask();
+// keydown event — press Enter to add
+taskInput.addEventListener('keydown', (Event) => {
+  if (Event.key === 'Enter') {
+    addTask();
+    alert(`Event added! Type: ${Event.type}`);
+  }
 });
